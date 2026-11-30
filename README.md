@@ -30,6 +30,8 @@ benchmark result (the anchor gate is open). The plan is epic
 [#3](https://github.com/swarm-routing/Q-Swarm/issues/3) and
 swarm-routing/.github#672; the release ladder is [docs/roadmap.md](docs/roadmap.md).
 
+Install: [docs/install.md](docs/install.md) (CMake today, the vcpkg port with the first release).
+
 ## What it will be
 
 - `core/`: the simulator-agnostic algorithm (MIT OR GPL-2.0-only), on
