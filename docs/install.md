@@ -1,122 +1,83 @@
 # Install Q-Swarm
 
-<!--
-The org's skeleton for docs/install.md (swarm-routing/.github#881, #884), an
-org-sync seed for every C++ repository: written once, then the repository's
-own. Fill every section from what actually works today (the commands CI
-runs, the release assets, the vcpkg port); never invent a command or a
-version. A section with nothing to say for this repository keeps one sentence
-saying so (an ns-3 module has no vcpkg port until the registry's `ns3` port
-lands; a core-only repository supports no simulator). The "Known simulator
-bugs" block is org-managed: generated from swarm-routing/sim-tools
-docs/ns3-bugs.md by swarm-routing/.github cmd/ns3-bugs where the repository
-builds on ns-3 (else one line that it does not apply), and refreshed by
-org-bot's org-sync PRs; never edit it here. Delete this comment.
--->
-
-What a user installs from this repository (the C++ library, the ns-3 module,
-the tools) and which of the sections below applies to which part.
+What a user installs from this repository: the C++ core `core/` (a static
+library, CMake package `q-swarm-core`, target `qswarm::core`). It is a v0 built
+from public sources (QLFR, [docs/fidelity.md](fidelity.md)), not a reproduction
+of a paper; there is no release, no ns-3 module and no adapter yet.
 
 ## Supported platforms
 
 | Part | Platform | Compiler, C++ standard | CMake | Simulator |
 |------|----------|------------------------|-------|-----------|
-| `core/` | Linux x64 (Ubuntu 24.04, as CI) | GCC 13 / Clang 18, C++20 | 3.28 | none |
-| ns-3 module | Linux x64 | as the ns-3 release | as the ns-3 release | ns-3.48, ns-3.49 |
+| `core/` | Linux x64 (Ubuntu 24.04, as CI) | GCC 13 / Clang 18, C++23 | 3.20 | none |
+
+The commands below were run on Ubuntu 24.04 with GCC 13.3 and CMake 3.28.
 
 ## Linux through vcpkg (manifest mode)
 
-The C++ core is published as a port in the org's registry,
-[swarm-routing/vcpkg-registry](https://github.com/swarm-routing/vcpkg-registry);
-every release opens its port PR (`vcpkg-ports` of the release workflow).
-Install vcpkg once:
+The port `q-swarm-core` arrives with the first release: every release opens
+its port PR in the org's registry,
+[swarm-routing/vcpkg-registry](https://github.com/swarm-routing/vcpkg-registry)
+(`vcpkg-ports` of the release workflow). Until then it is not installable
+through vcpkg; use the CMake install below. `make dist` builds the release
+asset (`q-swarm-<ver>.tar.gz`) the port will build.
+
+## Linux with CMake
+
+`core/` needs swarm-core's `core/` as an installed CMake package, at the
+release `swarm-core.lock` names (v2.2.0). Build and install it, then
+Q-Swarm's `core/`, into one prefix:
 
 ```bash
-git clone https://github.com/microsoft/vcpkg.git "$HOME/vcpkg"
-"$HOME/vcpkg/bootstrap-vcpkg.sh" -disableMetrics
-export VCPKG_ROOT="$HOME/vcpkg"
+git clone --branch v2.2.0 --depth 1 https://github.com/swarm-routing/swarm-core.git
+git clone https://github.com/swarm-routing/Q-Swarm.git
+prefix="$PWD/prefix"
+cmake -S swarm-core/core -B build/swarm-core -DCMAKE_BUILD_TYPE=Release -DSWARM_CORE_TESTS=OFF
+cmake --build build/swarm-core -j && cmake --install build/swarm-core --prefix "$prefix"
+cmake -S Q-Swarm/core -B build/q-swarm -DCMAKE_BUILD_TYPE=Release \
+  -DQSWARM_CORE_INSTALL=ON -DQSWARM_CORE_TESTS=OFF -DCMAKE_PREFIX_PATH="$prefix"
+cmake --build build/q-swarm -j && cmake --install build/q-swarm --prefix "$prefix"
 ```
 
-Then, in your project, declare the dependency. `vcpkg.json`:
+`-DSWARM_CORE_TESTS=OFF` builds only swarm-core's library: v2.2.0's own tests
+do not build on GCC 13.3 (SWC-002,
+[swarm-routing/swarm-core#120](https://github.com/swarm-routing/swarm-core/issues/120)).
 
-```json
-{
-  "name": "my-simulation",
-  "version": "0.1.0",
-  "dependencies": ["<port>"]
-}
-```
-
-`vcpkg-configuration.json` takes the port from the org's registry and
-vcpkg's helper ports from the builtin one; each `baseline` is a commit of
-that registry (`git -C "$VCPKG_ROOT" rev-parse HEAD` for the builtin one,
-the registry's `main` for ours):
-
-```json
-{
-  "default-registry": {
-    "kind": "builtin",
-    "baseline": "<vcpkg commit>"
-  },
-  "registries": [
-    {
-      "kind": "git",
-      "repository": "https://github.com/swarm-routing/vcpkg-registry",
-      "baseline": "<vcpkg-registry commit>",
-      "packages": ["swarm-core", "<port>"]
-    }
-  ]
-}
-```
-
-`CMakeLists.txt`:
+Use it from your project:
 
 ```cmake
-cmake_minimum_required(VERSION 3.28)
+cmake_minimum_required(VERSION 3.20)
 project(my-simulation CXX)
-set(CMAKE_CXX_STANDARD 20)
-find_package(<port> CONFIG REQUIRED)
+set(CMAKE_CXX_STANDARD 23)
+find_package(q-swarm-core CONFIG REQUIRED)
 add_executable(my-simulation main.cc)
-target_link_libraries(my-simulation PRIVATE <imported target>)
+target_link_libraries(my-simulation PRIVATE qswarm::core)
 ```
-
-Configure with the vcpkg toolchain, which installs the manifest's ports
-first:
 
 ```bash
-cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake"
-cmake --build build -j
+cmake -S . -B build -DCMAKE_PREFIX_PATH="$prefix"
 ```
 
-A minimal `main.cc` that uses the library, and what it prints.
+The repository's own consumer, `core/test/consumer-package/`, is a complete
+example (`QEnergyUpdater` on swarm-core's ports). Run from the directory above:
+
+```bash
+cmake -S Q-Swarm/core/test/consumer-package -B build/consumer -DCMAKE_PREFIX_PATH="$prefix"
+cmake --build build/consumer && build/consumer/consumer
+```
+
+It prints `consumer: ok (q-swarm-core 0.0.0)` (the version is `0.0.0` until the
+first release).
+
+To build and test `core/` itself, from a checkout: `make core-test` (swarm-core
+fetched at the lock's tag; no vcpkg needed), or
+`make core-test VCPKG_ROOT=/path/to/vcpkg` to take swarm-core from its port as CI does.
 
 ## ns-3
 
-One subsection per ns-3 release this repository supports (the releases its
-CI builds on), newest first. Each is a complete example install.
-
-### ns-3.49
-
-- **Required tools**: the compiler and CMake above, Python 3, Git, Ninja or
-  Make; what ns-3 itself requires for the modules this one depends on.
-- **Optional tools**: the `ns3-dev` container image (everything preinstalled),
-  `ccache`, `gdb`, NetAnim, Python bindings; what each adds.
-- **Install**: the commands, from a clean machine to a run of the module's
-  example, with the ns-3 release tag and this repository's release tag:
-
-```bash
-git clone --branch ns-3.49 --depth 1 https://gitlab.com/nsnam/ns-3-dev.git ns-3
-git clone --branch v<version> --depth 1 https://github.com/swarm-routing/Q-Swarm.git ns-3/contrib/q-swarm
-cd ns-3
-./ns3 configure --enable-examples --enable-tests
-./ns3 build
-./test.py --suite=q-swarm
-```
-
-- **Or the container**: `docker run --rm -it ghcr.io/swarm-routing/ns3-dev:3.49`
-  and the commands that build this module in it.
-- **Known bugs on this release**: the IDs from the table below that affect it,
-  and what this repository does about each.
+Not supported yet: the ns-3 module and the adapters are planned (epic
+[#3](https://github.com/swarm-routing/Q-Swarm/issues/3)). This section gets one
+subsection per ns-3 release once a release of this repository supports it.
 
 ## OMNeT++
 
@@ -149,5 +110,13 @@ Fixed upstream, but present in an older ns-3 release you may still pin:
 
 ## Troubleshooting
 
-The failures people meet installing this repository (a missing port, a
-baseline without the version, an ns-3 configure error) and their fixes.
+- **`Could not find a package configuration file provided by "swarm-core"`**:
+  `-DCMAKE_PREFIX_PATH` must name the prefix swarm-core was installed into.
+- **`find_package(q-swarm-core)` fails**: build `core/` with
+  `-DQSWARM_CORE_INSTALL=ON`, which also needs swarm-core as a package, not
+  `SWARM_CORE_DIR`.
+- **swarm-core's tests fail to build on GCC 13.3**: pass
+  `-DSWARM_CORE_TESTS=OFF` (SWC-002,
+  [swarm-routing/swarm-core#120](https://github.com/swarm-routing/swarm-core/issues/120)).
+- **`vcpkg install q-swarm-core` finds no port**: the port arrives with the
+  first release.
