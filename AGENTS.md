@@ -13,7 +13,8 @@ maintainer's 2026-11-24 decisions (swarm-routing/.github#881; #23 comment
 7147226785), `docs/fidelity.md` is a v0 whose source is QLFR [ZCX21] (accepted 2026-11-25, #23),
 with Boltzmann selection from [KLM96]. `core/` holds the v0 built on it:
 `QEnergyUpdater`, the Q-table, the energy-aware Bellman update and Boltzmann
-next-hop selection. There is no control header or adapter yet. The plan is
+next-hop selection, and the versioned control header (#83). There is no
+adapter yet. The plan is
 epic #3 and swarm-routing/.github#672.
 
 Q-Swarm: Q-routing with energy-aware Bellman updates and Boltzmann next-hop
@@ -28,12 +29,14 @@ ROADMAP decision 6).
 core/       simulator-agnostic core (no simulator headers; MIT OR GPL-2.0-only, core/LICENSE), on swarm-core's
             dual-licensed core/ (its vcpkg port, at the release swarm-core.lock names). v0 from public sources (#39):
   q-swarm-config.h             the constants, each naming its docs/fidelity.md row (paper or repo choice)
+  q-swarm-header.*             the control header ([ZCX21] §5.2: sender, V, hops, residual energy) on swarm-core's
+                               swarm-wire.h: versioned, little-endian, fails closed (golden rule 3)
   q-swarm-reward.*             the energy-aware reward, [ZCX21] eqs. 5-7 (hop count for depth)
   q-swarm-updater.*            QEnergyUpdater: bounded neighbour table, the Bellman update ([ZCX21] eq. 8),
                                Boltzmann next-hop selection ([KLM96] §2.2.2) on swarm-core's IEnergy/IRng/rouletteSelect
   q-swarm-version.*            the package version
   q-swarm-coreConfig.cmake.in  the CMake package q-swarm-core, target qswarm::core (QSWARM_CORE_INSTALL), for its vcpkg port
-  test/       run-core-tests.cc (ctest, the list), test-reward.cc, test-updater.cc; consumer-package/: a find_package consumer
+  test/       run-core-tests.cc (ctest, the list), test-header.cc, test-reward.cc, test-updater.cc; consumer-package/: a find_package consumer
 .github/workflows/core.yml            core/ alone: strict warnings, tests, ASan + UBSan, clang-tidy, the package and its consumer,
                                       make dist, clang-format (check `core`)
 .github/workflows/swarm-core-pin.yml  the swarm-core pin is one release and current (check `swarm-core / pin`)

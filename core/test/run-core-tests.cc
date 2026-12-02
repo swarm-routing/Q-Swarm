@@ -18,7 +18,7 @@ void TestVersion(Checker& c) {
              "the library reports the package version it was built as");
 }
 
-constexpr std::array<NamedTest, 16> kTests{{
+constexpr std::array<NamedTest, 22> kTests{{
     {"version: the package version", TestVersion},
     {"reward: residual-energy cost (eq. 6)", TestEnergyCost},
     {"reward: progress cost, hops for depth (eq. 7)", TestProgressCost},
@@ -35,6 +35,12 @@ constexpr std::array<NamedTest, 16> kTests{{
     {"table: cap and eviction", TestCapAndEviction},
     {"table: expiry", TestExpiry},
     {"sink: V = 0, never forwards", TestSink},
+    {"header: the wire layout", TestHeaderLayout},
+    {"header: deterministic roundtrip", TestHeaderRoundtrip},
+    {"header: an invalid header is not written", TestHeaderRejectsInvalid},
+    {"header: the decoder fails closed", TestHeaderDecodeFailsClosed},
+    {"header: seeded fuzz", TestHeaderFuzz},
+    {"header: advertise and hear", TestHeaderAdvertise},
 }};
 
 }  // namespace
