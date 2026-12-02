@@ -10,8 +10,9 @@
 
 namespace qswarm::core {
 
-/// The q-swarm-core package version this library was built as: .cz.toml's,
-/// or QSWARM_CORE_VERSION when core/ is built from a release tarball or a port.
+/// The q-swarm-core package version this library was built as: the CMake
+/// cache variable QSWARM_CORE_VERSION when it is set (a release tarball, a
+/// port; it wins in a checkout too), else .cz.toml's, else 0.0.0.
 std::string_view Version() noexcept;
 
 }  // namespace qswarm::core
