@@ -14,6 +14,9 @@
 
 namespace qswarm::core {
 
+/// QEnergyUpdater's parameters. The defaults are the sheet's; a caller may
+/// set any of them, and an out-of-range value is handled where it is read
+/// (a non-positive T is greedy, a non-positive |d|max is read as 1).
 struct Config {
     /// Learning rate α of the update ([ZCX21] eq. 8). Repo choice: [ZCX21]
     /// defines α ∈ (0, 1] (eq. 3) and gives no value (row "Learning rate α").

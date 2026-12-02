@@ -1,5 +1,8 @@
 // Copyright (c) 2026 Daniel Joppi (https://github.com/swarm-routing)
 // SPDX-License-Identifier: MIT OR GPL-2.0-only
+//
+// QEnergyUpdater (q-swarm-updater.h). The table stays sorted by address, so
+// every walk over it, and so every draw, is in a fixed order (golden rule 5).
 #include "q-swarm-updater.h"
 
 #include "q-swarm-reward.h"

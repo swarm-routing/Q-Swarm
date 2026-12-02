@@ -23,7 +23,8 @@ double EnergyCost(double residualFraction) noexcept;
 double ProgressCost(int hopsSelf, int hopsNeighbour, double maxProgressHops) noexcept;
 
 /// The reward of forwarding from s_i to s_j ([ZCX21] eq. 5): the negated sum
-/// of both nodes' energy costs and the progress cost, in [-3, 0].
+/// of both nodes' energy costs and the progress cost, in [-3, 0] when each
+/// cost comes from the functions above.
 double Reward(double energyCostSelf, double energyCostNeighbour, double progressCost) noexcept;
 
 }  // namespace qswarm::core

@@ -1,9 +1,8 @@
 // Copyright (c) 2026 Daniel Joppi (https://github.com/swarm-routing)
 // SPDX-License-Identifier: MIT OR GPL-2.0-only
 //
-// The skeleton's only symbol: the package version the library was built as.
-// No protocol code lives in core/ until docs/fidelity.md is reviewed
-// (AGENTS.md golden rule 10); the first slice is the core/ epic's first issue.
+// The package version the library was built as, for a consumer to check which
+// q-swarm-core it linked (core/test/consumer-package prints it).
 #ifndef Q_SWARM_VERSION_H
 #define Q_SWARM_VERSION_H
 

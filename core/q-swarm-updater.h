@@ -48,9 +48,10 @@ public:
 
     /// A neighbour was heard: it advertised `advertisedValue` (its V),
     /// `hops` to the sink (kUnknownHops when it has none) and its residual
-    /// energy fraction. A new neighbour starts at Config::initialQ; when the
+    /// energy fraction. A known neighbour's advertisement is replaced and its
+    /// Q-value kept. A new neighbour starts at Config::initialQ; when the
     /// table is full, the entry heard longest ago (then the lowest address)
-    /// makes room.
+    /// makes room. kInvalidAddress, or a cap of 0, is ignored.
     void Hear(swarm::core::NodeAddress neighbour, double advertisedValue, int hops,
               double residualFraction, swarm::core::Time now);
 
@@ -75,8 +76,9 @@ public:
     /// False (and nothing changes) for a neighbour not in the table.
     bool Learn(swarm::core::NodeAddress neighbour);
 
-    /// The V-value this node advertises: 0 at the sink, max Q otherwise, or
-    /// Config::initialQ while it knows no neighbour.
+    /// The V-value this node advertises: 0 at the sink, max Q over the
+    /// neighbours with a hop count otherwise, or Config::initialQ while it
+    /// knows none.
     double Value() const;
 
     /// This node's hop count to the sink: 0 at the sink, 1 + the fewest hops a
