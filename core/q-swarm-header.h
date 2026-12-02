@@ -60,12 +60,15 @@ struct Header {
 bool IsValid(const Header& h) noexcept;
 
 /// Appends the kHeaderSize bytes of `h` to `out`, with at most one
-/// allocation. Writes nothing and returns false when `h` is not valid.
+/// allocation; any NaN residual is written as kNoEnergyReading, so one header
+/// has one encoding. Writes nothing and returns false when `h` is not valid.
 bool Encode(const Header& h, std::vector<std::uint8_t>& out);
 
 /// Parses untrusted `bytes`, exactly one header. nullopt on any short or
 /// trailing byte, another version, or a field out of its range (IsValid; a
-/// residual NaN other than kNoEnergyReading's bits too).
+/// residual NaN other than kNoEnergyReading's bits too). It checks the frame
+/// alone: that `sender` is the neighbour the frame came from is the
+/// receiver's check (core/test/test-contract.cc makes it).
 std::optional<Header> Decode(std::span<const std::uint8_t> bytes);
 
 /// The header `node` advertises now as `self`: its V and hop count (a count

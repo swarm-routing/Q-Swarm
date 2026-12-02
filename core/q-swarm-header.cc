@@ -42,6 +42,7 @@ bool Encode(const Header& h, std::vector<std::uint8_t>& out) {
 }
 
 std::optional<Header> Decode(std::span<const std::uint8_t> bytes) {
+    // the size first, in O(1): a frame of any other length is never read
     if (bytes.size() != kHeaderSize) return std::nullopt;
     swarm::core::WireReader r(bytes);
     if (!r.expectVersion(kHeaderVersion)) return std::nullopt;

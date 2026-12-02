@@ -136,8 +136,15 @@ if(QSWARM_CORE_TESTS)
   target_compile_definitions(q_swarm_core_tests PRIVATE QSWARM_CORE_EXPECTED_VERSION="${PROJECT_VERSION}")
   target_compile_options(q_swarm_core_tests PRIVATE ${QSWARM_WARNINGS})
 
+  # swarm-core's protocol contract suite (testbench/swarm-contract-tests.h)
+  # on a testbench adapter of QEnergyUpdater (#38 item 3)
+  add_executable(q_swarm_contract_tests test/test-contract.cc)
+  target_link_libraries(q_swarm_contract_tests PRIVATE q_swarm_core)
+  target_compile_options(q_swarm_contract_tests PRIVATE ${QSWARM_WARNINGS})
+
   enable_testing()
   add_test(NAME q-swarm-core COMMAND q_swarm_core_tests)
+  add_test(NAME q-swarm-contract COMMAND q_swarm_contract_tests)
 endif()
 
 if(QSWARM_CORE_INSTALL)
