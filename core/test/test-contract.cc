@@ -142,9 +142,12 @@ int main() {
     spec.topology = tb::Topology::line(kNodes);
     spec.kindOf = [](const Msg& m) { return static_cast<std::uint8_t>(m.kind); };
     spec.payloadHash = Hash;
+    // The suite hands every probe to node 1 from node 0, so the header names
+    // node 0 as its sender; only Msg::origin changes between the probes, and
+    // the self-loop probe reaches the origin check, not the sender check.
     spec.hopLimited = [](sc::NodeAddress origin, sc::NodeAddress /*dest*/, int hopLimit) {
         std::vector<std::uint8_t> header;
-        qswarm::core::Encode(qswarm::core::Header{origin, 0.0, qswarm::core::kUnknownHops,
+        qswarm::core::Encode(qswarm::core::Header{kSource, 0.0, qswarm::core::kUnknownHops,
                                                   qswarm::core::kNoEnergyReading},
                              header);
         return Msg{Kind::Data, origin, hopLimit, header};
