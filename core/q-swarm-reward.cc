@@ -1,5 +1,8 @@
 // Copyright (c) 2026 Daniel Joppi (https://github.com/swarm-routing)
 // SPDX-License-Identifier: MIT OR GPL-2.0-only
+//
+// The reward of [ZCX21] eqs. 5-7; the contract of each function is in
+// q-swarm-reward.h.
 #include "q-swarm-reward.h"
 
 #include <algorithm>
