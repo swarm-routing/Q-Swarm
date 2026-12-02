@@ -10,13 +10,15 @@ energy-aware reward and Bellman update, with Boltzmann selection from
 Kaelbling, Littman & Moore (1996, <https://doi.org/10.1613/jair.301>). It is
 not a reproduction of a paper: no paper is chosen for the anchor
 ([#23](https://github.com/swarm-routing/Q-Swarm/issues/23)), and no number from
-it is a benchmark result. There is no control header and no simulator adapter
+it is a benchmark result. There is no simulator adapter
 yet (epic [#3](https://github.com/swarm-routing/Q-Swarm/issues/3)).
 
 ## Where to start
 
 - `qswarm::core::QEnergyUpdater` (`q-swarm-updater.h`): the bounded neighbour
   table, the Bellman update and Boltzmann next-hop selection.
+- `q-swarm-header.h`: the control header a node advertises (sender, V, hops,
+  residual energy), versioned and little-endian.
 - `q-swarm-reward.h`: the energy-aware reward.
 - `q-swarm-config.h`: the constants, each naming its fidelity-sheet row.
 

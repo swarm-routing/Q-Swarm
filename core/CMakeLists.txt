@@ -6,7 +6,8 @@
 # is v0 from public sources (#39, docs/fidelity.md): the energy-aware reward
 # (q-swarm-reward.*) and QEnergyUpdater (q-swarm-updater.*), the Q-table, the
 # Bellman update and Boltzmann next-hop selection, with their constants in
-# q-swarm-config.h.
+# q-swarm-config.h, and the control header that carries a node's advertisement
+# (q-swarm-header.*, #83).
 #
 #   cmake -S core -B build/core && cmake --build build/core && ctest --test-dir build/core
 #
@@ -102,6 +103,7 @@ set(QSWARM_WARNINGS -Wall -Wextra -Wpedantic -Wshadow -Wnon-virtual-dtor -Wold-s
                     -Wno-error=deprecated-declarations)
 
 add_library(q_swarm_core STATIC
+  q-swarm-header.cc
   q-swarm-reward.cc
   q-swarm-updater.cc
   q-swarm-version.cc
@@ -126,6 +128,7 @@ target_compile_options(q_swarm_core PRIVATE ${QSWARM_WARNINGS})
 if(QSWARM_CORE_TESTS)
   add_executable(q_swarm_core_tests
     test/run-core-tests.cc
+    test/test-header.cc
     test/test-reward.cc
     test/test-updater.cc
   )
@@ -145,6 +148,7 @@ if(QSWARM_CORE_INSTALL)
           LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
   install(FILES
     q-swarm-config.h
+    q-swarm-header.h
     q-swarm-reward.h
     q-swarm-updater.h
     q-swarm-version.h

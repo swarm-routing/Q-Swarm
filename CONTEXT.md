@@ -15,8 +15,8 @@ the source for the energy-aware Bellman update (accepted by the maintainer on
 2026-11-25, #23), and Kaelbling, Littman &
 Moore (1996) give Boltzmann selection. CodeRabbit plus green checks count as
 its review (#23 comment 7147226785). `core/` holds the v0 built on it:
-`QEnergyUpdater` and the reward (#39). There is no control header or adapter
-yet.
+`QEnergyUpdater` and the reward (#39), and the versioned control header
+(#83). There is no adapter yet.
 
 History: the repository was created under swarm-routing/.github#672 (Phase 3,
 the hexagonal multi-runtime plan) as epic #3. swarm-routing/.github#54 and

@@ -75,6 +75,12 @@ void TestSelectionPrefersEnergy(Checker& c);
 void TestCapAndEviction(Checker& c);
 void TestExpiry(Checker& c);
 void TestSink(Checker& c);
+void TestHeaderLayout(Checker& c);
+void TestHeaderRoundtrip(Checker& c);
+void TestHeaderRejectsInvalid(Checker& c);
+void TestHeaderDecodeFailsClosed(Checker& c);
+void TestHeaderFuzz(Checker& c);
+void TestHeaderAdvertise(Checker& c);
 
 }  // namespace qswarm::core::test
 
