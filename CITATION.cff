@@ -22,6 +22,11 @@ version: "0.1.0"
 license: GPL-2.0-only
 repository-code: "https://github.com/swarm-routing/Q-Swarm"
 url: "https://github.com/swarm-routing/Q-Swarm"
+doi: "10.5281/zenodo.24835947"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24835947"
+    description: "Concept DOI: always resolves to the latest released version."
 references:
   - type: article
     title: "Anypath Routing Protocol Design via Q-Learning for Underwater Sensor Networks"
