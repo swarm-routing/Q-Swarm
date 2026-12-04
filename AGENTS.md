@@ -14,7 +14,9 @@ maintainer's 2026-11-24 decisions (swarm-routing/.github#881; #23 comment
 with Boltzmann selection from [KLM96]. `core/` holds the v0 built on it:
 `QEnergyUpdater`, the Q-table, the energy-aware Bellman update and Boltzmann
 next-hop selection, and the versioned control header (#83). There is no
-adapter yet. The plan is
+adapter yet. v0.1.0, the core's first slice, is being released on the
+maintainer's request of 2026-12-04 (#40): ungated (org rule 6), no paper-fidelity claim, no
+benchmark number. The plan is
 epic #3 and swarm-routing/.github#672.
 
 Q-Swarm: Q-routing with energy-aware Bellman updates and Boltzmann next-hop
