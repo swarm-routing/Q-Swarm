@@ -70,7 +70,7 @@ CORE_BUILD = build/core$(if $(VCPKG_ROOT),,-local)
 CORE_SWARM = $(or $(SWARM_CORE_DIR),$(SWARM_CORE_SRC)/core)
 core-test: $(if $(VCPKG_ROOT)$(SWARM_CORE_DIR),,swarm-core) ## core/ alone, no simulator: CMake + ctest with CI's strict warnings
 	cmake -S core -B $(CORE_BUILD) $(if $(VCPKG_ROOT),-DSWARM_CORE_DIR= -DCMAKE_TOOLCHAIN_FILE=$(VCPKG_ROOT)/scripts/buildsystems/vcpkg.cmake,-DSWARM_CORE_DIR=$(CORE_SWARM)) \
-		&& cmake --build $(CORE_BUILD) && ctest --test-dir $(CORE_BUILD) --output-on-failure
+		&& cmake --build $(CORE_BUILD) && ctest --test-dir $(CORE_BUILD) --output-on-failure --no-tests=error
 
 # The release asset for swarm-routing/.github's reusable-release.yml, which sets
 # RELEASE_VERSION (locally: .cz.toml's version). A git archive of the commit, so
