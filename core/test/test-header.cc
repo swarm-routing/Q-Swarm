@@ -114,7 +114,7 @@ void TestHeaderDecodeFailsClosed(Checker& c) {
     c.Expect(!Decode(longer).has_value(), "a trailing byte is a drop");
     for (const std::uint8_t v : std::vector<std::uint8_t>{0x00, 0x02, 0xFF}) {
         auto other = good;
-        other[0] = v;
+        other.at(0) = v;
         c.Expect(!Decode(other).has_value(), "version " + std::to_string(v) + " is a drop");
     }
     auto invalidSender = good;

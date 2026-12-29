@@ -40,8 +40,8 @@ core/       simulator-agnostic core (no simulator headers; MIT OR GPL-2.0-only, 
   q-swarm-coreConfig.cmake.in  the CMake package q-swarm-core, target qswarm::core (QSWARM_CORE_INSTALL), for its vcpkg port
   test/       run-core-tests.cc (ctest, the list), test-header.cc, test-reward.cc, test-updater.cc;
               test-contract.cc: swarm-core's contract suite on a testbench adapter (ctest q-swarm-contract); consumer-package/: a find_package consumer
-.github/workflows/core.yml            core/ alone: strict warnings, tests, ASan + UBSan, clang-tidy, the package and its consumer,
-                                      make dist, clang-format (check `core`)
+.github/workflows/core.yml            core/ alone: strict warnings, tests (debug, and Release with -fPIC), ASan + UBSan, clang-tidy,
+                                      the package and its consumer, make dist, clang-format (check `core`)
 .github/workflows/swarm-core-pin.yml  the swarm-core pin is one release and current (check `swarm-core / pin`)
 .github/workflows/release.yml         reusable-release.yml, vcpkg-ports: q-swarm-core (on the maintainer's request only)
 docs/       fidelity.md (v0 from public sources: QLFR [ZCX21], accepted; #23 open for the anchor), references.bib,
