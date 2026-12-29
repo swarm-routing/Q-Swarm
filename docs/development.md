@@ -80,7 +80,7 @@ and `make format`. `core.yml` also runs clang-tidy-18 with the org's
 | `org-sync.yml` | the org-managed files match the pinned templates | yes (`check / org-sync`) |
 | `licence.yml` | SPDX headers, the licence texts, `core/`'s includes (swarm-core's `core/` by commit) | yes (`headers / licence`) |
 | `pr-title.yml` | the PR title is a lowercase Conventional Commit | yes (`title / title`) |
-| `core.yml` | `core/` alone: strict warnings, tests, ASan + UBSan, clang-tidy, the package and its consumer, `make dist`, clang-format | yes (`core`) |
+| `core.yml` | `core/` alone: strict warnings, tests, again in Release with `-fPIC` (as the vcpkg port builds it), ASan + UBSan, clang-tidy, the package and its consumer, `make dist`, clang-format | yes (`core`) |
 | `swarm-core-pin.yml` | `swarm-core.lock`, the Makefile, `core-deps` and the vcpkg override and baseline name one current swarm-core release | yes (`swarm-core / pin`) |
 | `review-gate.yml` | CodeRabbit has reviewed the PR | yes (`review / coderabbit`) |
 | `release.yml` | the release, on the maintainer's dispatch only | no |
